@@ -1,0 +1,162 @@
+{
+  "feature_columns": [
+    "Rotational_speed_rpm",
+    "Torque_Nm",
+    "Tool_wear_min",
+    "Type_encoded",
+    "temp_diff",
+    "temp_diff_norm",
+    "heat_dissipation_ratio",
+    "temp_above_ambient",
+    "temp_diff_squared",
+    "power_proxy",
+    "power_norm",
+    "torque_speed_ratio",
+    "rpm_deviation",
+    "torque_deviation",
+    "speed_category",
+    "omega",
+    "power_watts",
+    "wear_ratio",
+    "wear_torque_interaction",
+    "wear_stage",
+    "log_wear",
+    "wear_squared",
+    "rul_proxy",
+    "temp_power_interaction",
+    "wear_temp_interaction",
+    "risk_triple_interaction",
+    "stress_indicator",
+    "failure_risk_score",
+    "rpm_zscore",
+    "torque_zscore",
+    "log_rpm",
+    "log_torque",
+    "sqrt_power",
+    "heat_failure_risk",
+    "overstrain_risk",
+    "power_failure_risk",
+    "tool_wear_failure_risk",
+    "high_risk_indicator",
+    "poly_temp_diff_power_proxy",
+    "poly_temp_diff_wear_ratio",
+    "poly_temp_diff_torque_speed_ratio",
+    "poly_power_proxy_wear_ratio",
+    "poly_power_proxy_torque_speed_ratio",
+    "poly_wear_ratio_torque_speed_ratio"
+  ],
+  "threshold": 0.3,
+  "label_mapping": {
+    "0": "Heat Dissipation Failure",
+    "1": "No Failure",
+    "2": "Overstrain Failure",
+    "3": "Power Failure",
+    "4": "Random Failures",
+    "5": "Tool Wear Failure"
+  },
+  "class_weights": {
+    "scale_pos_weight": 28.49852507374631,
+    "multiclass_weights": {
+      "Heat Dissipation Failure": 3.0267857142857144,
+      "Power Failure": 3.568421052631579,
+      "Overstrain Failure": 4.346153846153846,
+      "Tool Wear Failure": 7.533333333333333,
+      "No Failure": 37.666666666666664
+    }
+  },
+  "training_history": {
+    "stage1": {
+      "params": {
+        "max_depth": 6,
+        "learning_rate": 0.05,
+        "n_estimators": 200,
+        "min_child_weight": 1,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "scale_pos_weight": 28.49852507374631,
+        "early_stopping_rounds": 20
+      },
+      "train_samples": 7000,
+      "val_samples": 1000,
+      "metrics": {
+        "default_threshold": {
+          "accuracy": 0.989,
+          "precision": 0.8108108108108109,
+          "recall": 0.8823529411764706,
+          "f1": 0.8450704225352113
+        },
+        "tuned_threshold": {
+          "threshold": 0.3,
+          "accuracy": 0.987,
+          "precision": 0.7692307692307693,
+          "recall": 0.8823529411764706,
+          "f1": 0.821917808219178
+        },
+        "roc_auc": 0.9901960784313726,
+        "pr_auc": 0.9131511363495605
+      }
+    },
+    "stage2": {
+      "train_samples": 237,
+      "val_samples": 34,
+      "n_classes": 5,
+      "class_distribution": {
+        "0": 75,
+        "3": 70,
+        "2": 54,
+        "5": 31,
+        "1": 7
+      },
+      "label_map": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "5": 4
+      },
+      "reverse_label_map": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 5
+      },
+      "metrics": {
+        "accuracy": 0.9705882352941176,
+        "precision_macro": 0.975,
+        "recall_macro": 0.9722222222222222,
+        "f1_macro": 0.9721362229102167,
+        "precision_weighted": 0.973529411764706,
+        "recall_weighted": 0.9705882352941176,
+        "f1_weighted": 0.9704971771990529
+      }
+    },
+    "test_metrics": {
+      "stage1": {
+        "accuracy": 0.9865,
+        "precision": 0.7662337662337663,
+        "recall": 0.8676470588235294,
+        "f1": 0.8137931034482758,
+        "roc_auc": 0.9725444525636342,
+        "pr_auc": 0.9064090992188182
+      },
+      "business": {
+        "false_negatives": 9,
+        "true_positives": 59,
+        "total_actual_failures": 68,
+        "failure_detection_rate": 0.8676470588235294
+      },
+      "stage2": {
+        "accuracy_on_detected_failures": 0.9491525423728814
+      }
+    }
+  },
+  "timestamp": "20260215_225504",
+  "label_mapping_remapped": {
+    "0": 0,
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 5
+  }
+}
